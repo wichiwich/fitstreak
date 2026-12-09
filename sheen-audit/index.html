@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ED1C24">
+<title>Sheen Branch Audit</title>
+<meta name="description" content="Surprise-audit checklist for Sheen Bakery branches: walk the floor, tap Pass or Fail, get a scored report to share on WhatsApp.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Noto+Sans+Malayalam:wght@600&display=swap">
+<style>
+/* VOICE   everyday working tool for a bakery founder on the shop floor: quick, warm, sure of itself
+   IDEA    a Sheen counter docket: red shop-board band, cream paper, scores printed like price tags
+   PICTURE the branch board (every branch's latest score as a bar) and the score tag drawn large
+   COLOUR  Sheen red #ED1C24 band and buttons, cream #FFF8EE ground, near-black ink; green / amber / red for scores
+   TYPE    Montserrat ExtraBold for headings and numbers, Inter for text, Noto Sans Malayalam for the greeting
+   LAYOUT  phone first: one column with a sticky action dock; from 900px the board and recent audits sit side by side */
+:root{--red:#ED1C24;--btn:#D9161D;--bg:#FFF8EE;--card:#fff;--ink:#1C1412;--muted:#6B5B52;--line:#EBDCC9;--soft:#FDEBDD;--good:#17803F;--mid:#B45F00;--low:#D9161D;--none:#9A8C84;--warn:#C8141B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#16100E;--card:#221916;--ink:#F8EEE6;--muted:#BBA89C;--line:#3B2D28;--soft:#34221D;--none:#6E625B;--warn:#FF7A7E;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Montserrat,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:20px;margin:30px 0 12px}
+h2 small{font:500 14px Inter,system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-left:6px}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ml{font-family:"Noto Sans Malayalam",Inter,sans-serif;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 140px max(16px,env(safe-area-inset-left))}
+.meta{color:var(--muted);font-size:15px}
+.grow{flex:1}
+
+.band{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
+.band.sticky{position:sticky;top:0;z-index:5;padding-bottom:8px}
+.bin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bin.col{display:block}
+.mark{font:900 28px/1 Montserrat,Inter,sans-serif}
+.mark small{display:block;font:600 14px/1.3 Inter,sans-serif;margin-top:4px}
+.hi{font-size:15px;text-align:right}
+.back{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;text-decoration:none}
+.btitle{font:800 19px/1.2 Montserrat,Inter,sans-serif}
+.btitle small{display:block;font:500 14px/1.3 Inter,sans-serif}
+.live{display:grid;justify-items:center;gap:3px;flex:none}
+.live small{font-size:13px}
+.band .tag{box-shadow:0 0 0 2px #fff}
+.prog{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:999px;padding:0 14px;min-height:40px;background:rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{background:#fff;color:#1C1412}
+.chip.done::after{content:" \2713"}
+
+.tag{display:inline-grid;place-items:center;min-width:48px;height:38px;padding:0 8px;border-radius:9px;font:800 18px/1 Montserrat,Inter,sans-serif;color:#fff;background:var(--none);font-variant-numeric:tabular-nums}
+.tag.big{position:relative;height:auto;min-width:0;padding:30px clamp(14px,3vw,24px) 14px;border-radius:20px;font-size:clamp(52px,14vw,104px);line-height:.9;align-self:start}
+.tag.big::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg)}
+.tag.big small{display:block;font:600 14px/1.2 Inter,sans-serif;margin-top:10px;text-align:center}
+.bump{animation:bump .35s ease-out}
+@keyframes bump{50%{transform:scale(1.15)}}
+.bar{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.bar i:not(.good):not(.mid):not(.low){background:var(--none)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--none);flex:none}
+.good{background:var(--good)}
+.mid{background:var(--mid)}
+.low{background:var(--low)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--btn);border-color:var(--btn);color:#fff;font:800 18px Montserrat,Inter,sans-serif}
+.btn.danger{color:var(--warn)}
+.btn.pri.danger{color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;font-weight:600;color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.dock .in{max-width:1040px;margin:0 auto;display:flex;gap:10px}
+.dock .btn{flex:1}
+.dock .btn:not(.pri){flex:0 0 auto}
+
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;margin-bottom:18px}
+.hero .hx .btn{margin-top:14px}
+@media(min-width:600px){.hero{gap:8px 22px}.hero .tag.big{grid-row:1/3}.hero .hh{align-self:end}.hero .hx{align-self:start;grid-column:2}}
+@media(max-width:599px){.hero .hx{grid-column:1/-1}.hero h1{font-size:26px}}
+.paused{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--soft);border:2px solid var(--btn);text-decoration:none;margin:0 0 12px}
+.paused small{display:block;color:var(--muted);font-size:14px}
+.board{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto 40px;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none;min-height:68px}
+.row:first-child{border-top:0}
+.row:hover,.lrow:hover{background:var(--soft)}
+.code{width:52px;height:40px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 14px Montserrat,Inter,sans-serif}
+.nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;color:var(--muted);font-size:14px}
+.nm .bar{margin-top:6px}
+.dl{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lrow{display:grid;grid-template-columns:52px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--line);text-decoration:none;min-height:62px}
+.list .lrow:first-child{border-top:0}
+.chev{color:var(--muted);font-size:20px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 4px}
+.links a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.sample{font-size:14px;color:var(--muted);margin-top:10px}
+.empty{color:var(--muted);padding:12px 0}
+@media(min-width:900px){.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}}
+
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(min-width:720px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pb{text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.pb[aria-pressed=true]{border-color:var(--btn);background:var(--soft)}
+.pb b{font-weight:700;line-height:1.25}
+.pb small{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.field{display:block;margin:18px 0}
+.field>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:48px}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+input[type=text]:focus,textarea:focus{border-color:var(--ink);outline:none}
+
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}
+.seg button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg .p[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.seg .f[aria-pressed=true]{background:var(--low);border-color:var(--low);color:#fff}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.shead h1{margin:2px 0 4px}
+.item{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item.f{border-color:var(--low)}
+.item.p{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.item>p{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:600;margin-bottom:10px}
+.x{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1;color:var(--muted)}
+.fixbox{margin-top:10px;display:grid;gap:8px}
+.phrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.phrow img{width:104px;height:78px;object-fit:cover;border-radius:10px}
+.addrow{display:flex;gap:8px;margin:14px 0}
+.addrow input{flex:1}
+
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.rhead h1{margin-bottom:6px}
+.dline{font-weight:700;margin:8px 0 2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.srow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 40px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.srow .n{font-weight:600;font-size:15px;line-height:1.3}
+.srow .v{text-align:right;font:800 17px Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fx{padding:12px 0;border-top:1px solid var(--line)}
+.fx>small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.fi{margin:6px 0 10px}
+.fi p{color:var(--muted);font-size:15px}
+.fi img{display:block;width:100%;max-width:240px;border-radius:12px;margin-top:8px}
+.spark{display:flex;gap:10px;align-items:stretch;height:230px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.sc{flex:1;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.sc .v{font:800 17px Montserrat,Inter,sans-serif}
+.sc .cl{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--soft);border-radius:8px;overflow:hidden}
+.sc .cl i{display:block;width:100%;border-radius:8px 8px 0 0}
+.sc small{font-size:13px;color:var(--muted);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.ch{display:flex;gap:8px;align-items:center}
+.ch input{font:800 18px Montserrat,Inter,sans-serif}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ponly{display:none}
+
+.modal{position:fixed;inset:0;background:rgba(20,10,8,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:var(--card);border-radius:20px;padding:22px;max-width:420px;width:100%}
+.modal h2{margin:0 0 8px}
+.modal .acts{justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;width:max-content;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+@media(max-width:440px){.rhead{gap:16px}.srow{grid-template-columns:minmax(0,9em) minmax(0,1fr) 36px}.hi{display:none}}
+@media(prefers-reduced-motion:reduce){.bump{animation:none}#toast{transition:none}}
+@media print{.band,.dock,.acts,.noprint,.links{display:none!important}body{background:#fff;color:#000}.wrap{padding:0}.ponly{display:block;font:900 22px Montserrat,sans-serif;color:#ED1C24;margin-bottom:14px}.tag,.bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tag.big::before{display:none}.cols{display:block}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Loading Sheen audits…</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const KEY='sheen-audit-v1';
+const BR=[['STR','Station Road'],['CTX','Caltex'],['AKG','Near AKG Hospital'],['NBS','New Bus Stand, Thavakkara'],['KNC','Kannothumchal'],['SNP','S.N Park'],['TSQ','Town Square'],['FRT','Fort Road']].map(([c,n])=>({c,n}));
+const DEFAULT=[
+ ['display','Display counter',['Cake chiller at 2–5 °C and logged','Every item has a name and price tag','No expired or day-old stock on display','Glass and shelves clean, no crumbs','Bestsellers and festive picks at eye level']],
+ ['snacks','Hot snacks',['Hot case switched on and warm','Puffs crisp, not soggy','Trays rotated, oldest sold first','Frying oil changed on schedule','Veg and non-veg trays kept apart']],
+ ['cakes','Cakes & custom orders',['Today’s custom orders ready on time','Cake messages spelled correctly','Cake boxes stocked in every size','Eggless cakes marked and kept apart','Cream cakes covered in the chiller']],
+ ['kitchen','Kitchen hygiene',['Hand-wash station stocked','Hair nets and gloves in use','Separate boards for veg and non-veg','Fridge and freezer temperatures logged','Floor drains clean','Pest-control record up to date']],
+ ['staff','Staff & grooming',['Uniform clean and complete','Name badges worn','Hair tied and covered','Nails trimmed, no jewellery','Staff know today’s offers']],
+ ['service','Customer service',['Customers greeted within 30 seconds','Bill matches the items packed','UPI and card machine working','Packing neat, right box and bag','Queue under 5 minutes at peak']],
+ ['foh','Cleanliness, front',['Counters and glass smudge-free','Floor clean and dry','Waste bins covered','Price boards and signs correct','Entrance and steps clean']],
+ ['equip','Maintenance & equipment',['Chillers and display fridges working','Ovens and hot case working','UPS and inverter OK','Lights and fans working','CCTV recording']],
+ ['stock','Stock & storage',['Store room is first-in, first-out','Raw materials labelled with dates','Nothing stored on the floor','Sweets and packed snacks within shelf life']],
+ ['openclose','Opening & closing',['Opening checklist signed today','Last night’s closing checklist signed','Cash tallied at shift change','Gas cylinders shut at close']],
+ ['overall','Overall execution',['Music and ambience right','Festive display up and tidy','Sheen signage clean and lit','Team energy and morale good','Ready for the evening snack rush']]
+].map(([id,name,list])=>({id,name,items:list.map((text,i)=>({id:id+i,text}))}));
+const NOTES={display2:'Two veg puffs from yesterday still on the tray',snacks1:'Egg puffs gone soft by 11 am',cakes1:'Order #214 message had a spelling mistake',kitchen4:'Drain near the wash sink clogged',staff3:'Counter staff wearing rings',service2:'Card machine not connecting, UPI only',foh1:'Floor wet near the entrance, no sign put out',equip2:'UPS beeping, battery low',stock2:'Maida sacks on the store-room floor',overall1:'Star lights only half working'};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const bname=c=>(BR.find(b=>b.c===c)||{n:String(c)}).n;
+const fmtD=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const fmtDT=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const isImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s);
+
+let S=null,view='home',param='',draft={branch:null,type:'Surprise'},lastLive=null,saveT=0;
+
+function newAudit(branch,auditor,type,tpl){
+ return{id:uid(),branch,auditor,type,started:Date.now(),finished:null,step:0,
+  sections:(tpl||S.template).filter(s=>s.items.length).map(s=>({id:s.id,name:s.name,note:'',items:s.items.map(it=>({id:it.id,text:it.text,r:null,note:'',photo:null}))}))};
+}
+const items=a=>a.sections.flatMap(s=>s.items);
+function tally(list){let p=0,f=0,n=0,o=0;for(const i of list){if(i.r==='p')p++;else if(i.r==='f')f++;else if(i.r==='n')n++;else o++}return{p,f,n,o,score:p+f?Math.round(100*p/(p+f)):null}}
+const sc=a=>tally(items(a)).score;
+const cls=s=>s==null?'':s>=85?'good':s>=60?'mid':'low';
+const fin=()=>S.audits.filter(a=>a.finished).sort((x,y)=>y.finished-x.finished);
+const histOf=c=>fin().filter(a=>a.branch===c);
+const cur=()=>S.audits.find(a=>a.id===param);
+function findItem(a,id){for(const s of a.sections)for(const it of s.items)if(it.id===id)return{s,it};return null}
+function delta(a){const h=histOf(a.branch),p=h[h.indexOf(a)+1];if(!p)return null;const x=sc(a),y=sc(p);return x==null||y==null?null:{d:x-y,p}}
+function dtxt(x){if(!x)return 'First audit on record';if(!x.d)return 'Same as '+fmtD(x.p.finished);return(x.d>0?'▲ Up ':'▼ Down ')+Math.abs(x.d)+' since '+fmtD(x.p.finished)}
+
+function sample(){
+ let s=42;const R=()=>(s=s*16807%2147483647)/2147483647;
+ const plan=[['FRT',[[13,62],[3,53]]],['TSQ',[[12,79],[2,84]]],['STR',[[9,88],[1,91]]],['CTX',[[6,74]]],['AKG',[[11,83],[4,86]]],['NBS',[[10,70],[5,66]]],['KNC',[[7,92]]],['SNP',[[8,77]]]];
+ const who=['Rahul','Anjali'],out=[];
+ for(const[b,list]of plan)for(const[ago,target]of list){
+  const a=newAudit(b,who[R()<.5?0:1],R()<.75?'Surprise':'Scheduled',DEFAULT);
+  const t=new Date();t.setDate(t.getDate()-ago);t.setHours(10+Math.floor(R()*8),Math.floor(R()*60),0,0);
+  a.finished=t.getTime();a.started=a.finished-60000*(35+Math.floor(R()*25));a.sample=true;
+  const all=items(a);all.forEach(i=>i.r='p');
+  for(let k=Math.floor(R()*3);k>0;k--)all[Math.floor(R()*all.length)].r='n';
+  const pool=all.filter(i=>i.r==='p');
+  for(let k=pool.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}
+  pool.slice(0,Math.round(pool.length*(1-target/100))).forEach(i=>{i.r='f';i.note=NOTES[i.id]||''});
+  if(b==='CTX')a.sections.find(x=>x.id==='equip').note='UPS beeping in the back store, ask maintenance to check the battery.';
+  out.push(a);
+ }
+ const p=newAudit('CTX','Rahul','Surprise',DEFAULT);
+ p.started=Date.now()-50*60000;p.sample=true;p.step=4;
+ p.sections.slice(0,4).forEach(x=>x.items.forEach(i=>i.r='p'));
+ const d=findItem(p,'kitchen4').it;d.r='f';d.note=NOTES.kitchen4;
+ out.push(p);
+ return out;
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Could not save: phone storage is full. Remove photos or old audits.');return false}}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,300)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function ask(title,body,ok,danger){return new Promise(res=>{
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${esc(title)}</h2><p class="meta">${esc(body)}</p><div class="acts"><button class="btn" data-x="0">Cancel</button><button class="btn pri${danger?' danger':''}" data-x="1">${esc(ok)}</button></div></div>`;
+ const kd=e=>{if(e.key==='Escape')done(false)};
+ const done=v=>{m.remove();document.removeEventListener('keydown',kd);res(v)};
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)done(b.dataset.x==='1');else if(e.target===m)done(false)});
+ document.addEventListener('keydown',kd);document.body.append(m);m.querySelector('[data-x="1"]').focus();
+})}
+
+const bandBack=(href,title,sub)=>`<header class="band"><div class="bin"><a class="back" href="${href}" aria-label="Back">‹</a><div class="btitle grow">${title}${sub?`<small>${sub}</small>`:''}</div></div></header>`;
+const tagH=(s,extra='')=>`<span class="tag ${cls(s)}${extra}">${s??'–'}</span>`;
+
+function vHome(){
+ const all=fin(),open=S.audits.filter(a=>!a.finished).sort((x,y)=>y.started-x.started);
+ const rows=BR.map(b=>({b,last:all.find(a=>a.branch===b.c)}));
+ const done=rows.filter(r=>r.last&&sc(r.last)!=null).sort((x,y)=>sc(x.last)-sc(y.last));
+ const order=[...done,...rows.filter(r=>!done.includes(r))];
+ const avg=done.length?Math.round(done.reduce((t,r)=>t+sc(r.last),0)/done.length):null;
+ const w=done[0];
+ let hero;
+ if(avg==null)hero=`<section class="hero"><div><h1>Audit your first branch</h1><p class="meta">Pick a branch, walk the floor and tap Pass or Fail. The score builds as you go.</p></div></section>`;
+ else{const ws=sc(w.last),wd=delta(w.last);
+  hero=`<section class="hero"><div class="tag big ${cls(avg)}">${avg}<small>average</small></div><div class="hh">
+  <h1>${ws<85?esc(w.b.n)+' needs you next':'Every branch is above 85'}</h1></div><div class="hx">
+  <p class="meta">${esc(w.b.n)} scored ${ws} on ${fmtD(w.last.finished)}${wd&&wd.d?(wd.d<0?', down ':', up ')+Math.abs(wd.d):''}, with ${tally(items(w.last)).f} checks failed. The average covers the latest audit at ${done.length} of ${BR.length} branches.</p>
+  <a class="btn" href="#report-${esc(w.last.id)}">Open ${esc(w.b.n)} report</a></div></section>`}
+ const board=order.map(({b,last})=>{const s=last?sc(last):null,d=last?delta(last):null;
+  return `<a class="row" href="#branch-${b.c}"><span class="code">${b.c}</span><span class="nm"><b>${esc(b.n)}</b><small>${last?fmtD(last.finished)+' · '+esc(last.auditor||'—'):'Not audited yet'}</small><span class="bar"><i class="${cls(s)}" style="width:${s??0}%"></i></span></span>${tagH(s)}<span class="dl">${d&&d.d?(d.d>0?'▲':'▼')+Math.abs(d.d):''}</span></a>`}).join('');
+ const recent=all.slice(0,8).map(a=>`<a class="lrow" href="#report-${esc(a.id)}">${tagH(sc(a))}<span class="nm"><b>${esc(bname(a.branch))}</b><small>${fmtDT(a.finished)} · ${esc(a.auditor||'—')}</small></span><span class="chev">›</span></a>`).join('');
+ const paused=open.map(a=>{const n=items(a).length,t=tally(items(a));return `<a class="paused" href="#audit-${esc(a.id)}"><span><b>${esc(bname(a.branch))} audit paused</b><small>${n-t.o} of ${n} checks done · started ${fmtDT(a.started)}</small></span><span class="btn">Resume</span></a>`}).join('');
+ return `<header class="band"><div class="bin"><div class="mark">SHEEN<small>Branch audits</small></div><div class="grow"></div><div class="hi"><span class="ml">നമസ്കാരം</span>${S.auditor.trim()?', '+esc(S.auditor.trim()):''}</div></div></header>
+ <main class="wrap">${hero}${paused}
+ <div class="cols"><section><h2>Branches <small>lowest score first</small></h2><div class="board">${board}</div></section>
+ <section><h2>Recent audits</h2><div class="list">${recent||'<p class="empty">No finished audits yet.</p>'}</div></section></div>
+ <nav class="links"><a href="#checklist">Edit checklist</a><a href="#settings">Settings and backup</a></nav>
+ ${S.hasSample?`<p class="sample">Sample audits are loaded so you can see the app working. <button class="linkbtn" data-act="clearSample">Clear sample audits</button></p>`:''}
+ </main><div class="dock"><div class="in"><a class="btn pri" href="#new">Start new audit</a></div></div>`;
+}
+
+function vNew(){
+ const all=fin();
+ const tiles=BR.map(b=>{const l=all.find(a=>a.branch===b.c),s=l?sc(l):null;
+  return `<button class="pb" data-act="pick" data-b="${b.c}" aria-pressed="${draft.branch===b.c}"><b>${esc(b.n)}</b><small><i class="dot ${cls(s)}"></i>${l?'Last '+(s??'–')+' on '+fmtD(l.finished):'Not audited yet'}</small></button>`}).join('');
+ return `${bandBack('#home','New audit','Pick the branch you are visiting')}
+ <main class="wrap"><h1>Which branch?</h1><div class="pick" role="group" aria-label="Branch">${tiles}</div>
+ <label class="field"><span>Auditor</span><input type="text" id="auditor" data-in="auditor" value="${esc(S.auditor)}" placeholder="Your name" autocomplete="name"></label>
+ <div class="field"><span>Visit</span><div class="seg two">${['Surprise','Scheduled'].map(t=>`<button data-act="vtype" data-v="${t}" aria-pressed="${draft.type===t}">${t}</button>`).join('')}</div></div></main>
+ <div class="dock"><div class="in"><button class="btn pri" data-act="begin"${draft.branch?'':' disabled'}>${draft.branch?'Begin audit at '+esc(bname(draft.branch)):'Pick a branch to begin'}</button></div></div>`;
+}
+
+function itemCard(it){
+ return `<div class="item ${it.r||''}"><p><span>${esc(it.text)}</span>${it.custom?`<button class="x" data-act="rmcp" data-id="${esc(it.id)}" aria-label="Remove this checkpoint">×</button>`:''}</p>
+ <div class="seg" role="group" aria-label="${esc(it.text)}">${[['p','Pass'],['f','Fail'],['n','N/A']].map(([v,l])=>`<button class="${v}" data-act="r" data-id="${esc(it.id)}" data-v="${v}" aria-pressed="${it.r===v}">${l}</button>`).join('')}</div>
+ ${it.r==='f'?`<div class="fixbox"><textarea data-in="inote" data-id="${esc(it.id)}" placeholder="What is wrong, and who will fix it?" aria-label="Note for ${esc(it.text)}">${esc(it.note)}</textarea>
+ <div class="phrow">${isImg(it.photo)?`<img src="${esc(it.photo)}" alt="Photo for ${esc(it.text)}"><button class="btn" data-act="rmphoto" data-id="${esc(it.id)}">Remove photo</button>`:`<label class="btn">Add photo<input type="file" accept="image/*" capture="environment" data-ch="photo" data-id="${esc(it.id)}" hidden></label>`}</div></div>`:''}</div>`;
+}
+
+function vAudit(a){
+ const N=a.sections.length,i=Math.max(0,Math.min(a.step||0,N-1)),s=a.sections[i],all=items(a),t=tally(all),st=tally(s.items);
+ const bump=lastLive!==null&&lastLive!==t.score?' bump':'';lastLive=t.score;
+ const chips=a.sections.map((x,k)=>`<button class="chip${k===i?' on':''}${x.items.length&&!tally(x.items).o?' done':''}" data-act="goto" data-k="${k}">${esc(x.name)}</button>`).join('');
+ return `<header class="band sticky"><div class="bin"><button class="back" data-act="pause" aria-label="Pause and go back">‹</button><div class="btitle grow">${esc(bname(a.branch))}<small>${esc(a.type)} visit · ${esc(a.auditor||'No name')}</small></div><div class="live">${tagH(t.score,bump)}<small>live score</small></div></div>
+ <div class="bin col"><div class="prog"><i style="width:${all.length?Math.round(100*(all.length-t.o)/all.length):0}%"></i></div><div class="chips">${chips}</div></div></header>
+ <main class="wrap"><div class="shead"><div><p class="meta">Section ${i+1} of ${N}</p><h1>${esc(s.name)}</h1><p class="meta">${s.items.length-st.o} of ${s.items.length} checked${st.score!=null?' · section score '+st.score:''}</p></div>${st.o?'<button class="btn" data-act="allpass">Pass all unchecked</button>':''}</div>
+ ${s.items.map(itemCard).join('')||'<p class="empty">No checks in this section yet. Add one below.</p>'}
+ <div class="addrow"><input type="text" id="newcp" placeholder="Add a checkpoint" aria-label="Add a checkpoint to ${esc(s.name)}"><button class="btn" data-act="addcp">Add</button></div>
+ <label class="field"><span>Notes for ${esc(s.name)}</span><textarea data-in="snote" placeholder="Anything to follow up, such as a beeping UPS">${esc(s.note)}</textarea></label></main>
+ <div class="dock"><div class="in"><button class="btn" data-act="prev"${i===0?' disabled':''}>Back</button>${i===N-1?`<button class="btn pri" data-act="finish">${a.finished?'Save changes':'Finish audit'}</button>`:`<button class="btn pri" data-act="next">Next section</button>`}</div></div>`;
+}
+
+function summary(a){
+ const t=tally(items(a)),L=[`*Sheen audit: ${bname(a.branch)}*`,`Score ${t.score??'–'}/100 · ${dtxt(delta(a))}`,`${fmtDT(a.finished||a.started)} · ${a.auditor||'—'} · ${a.type} visit`,'','*Section scores*'];
+ a.sections.forEach(s=>L.push(`${s.name}: ${tally(s.items).score??'–'}`));
+ const fl=a.sections.flatMap(s=>s.items.filter(i=>i.r==='f').map(i=>`• ${s.name}: ${i.text}${i.note?' ('+i.note+')':''}`));
+ if(fl.length)L.push('',`*Needs fixing (${fl.length})*`,...fl);
+ const nt=a.sections.filter(s=>s.note.trim());
+ if(nt.length)L.push('','*Notes*',...nt.map(s=>`• ${s.name}: ${s.note.trim()}`));
+ return L.join('\n');
+}
+
+function vReport(a){
+ const t=tally(items(a));
+ const fails=a.sections.map(s=>({s,f:s.items.filter(i=>i.r==='f')})).filter(x=>x.f.length);
+ const notes=a.sections.filter(s=>s.note.trim());
+ const rows=a.sections.map(s=>{const q=tally(s.items);return `<div class="srow"><span class="n">${esc(s.name)}</span><span class="bar"><i class="${cls(q.score)}" style="width:${q.score??0}%"></i></span><span class="v">${q.score??'–'}</span></div>`}).join('');
+ const fx=fails.map(x=>`<div class="fx"><small>${esc(x.s.name)}</small>${x.f.map(i=>`<div class="fi"><b>${esc(i.text)}</b>${i.note?`<p>${esc(i.note)}</p>`:''}${isImg(i.photo)?`<img src="${esc(i.photo)}" alt="Photo: ${esc(i.text)}">`:''}</div>`).join('')}</div>`).join('');
+ return `${bandBack('#home','Audit report',esc(bname(a.branch)))}
+ <main class="wrap"><p class="ponly">SHEEN · Branch audit report</p>
+ <section class="rhead"><div class="tag big ${cls(t.score)}">${t.score??'–'}<small>out of 100</small></div><div><h1>${esc(bname(a.branch))}</h1><p class="meta">${fmtDT(a.finished)} · ${esc(a.auditor||'—')} · ${esc(a.type)} visit</p><p class="dline">${dtxt(delta(a))}</p><p class="meta">${t.p} passed · ${t.f} failed · ${t.n} not applicable${t.o?' · '+t.o+' not checked':''}</p></div></section>
+ <div class="acts"><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(summary(a))}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn" data-act="copy">Copy summary</button><button class="btn" data-act="print">Save as PDF</button><button class="btn" data-act="edit">Edit</button><button class="btn danger" data-act="del">Delete</button></div>
+ <div class="cols"><section><h2>Section scores</h2>${rows}</section>
+ <section><h2>Needs fixing <small>${t.f} ${t.f===1?'check':'checks'}</small></h2>${fx||'<p class="empty">Nothing failed. Good work by the team.</p>'}
+ ${notes.length?`<h2>Notes</h2>${notes.map(s=>`<div class="fx"><small>${esc(s.name)}</small><p>${esc(s.note)}</p></div>`).join('')}`:''}</section></div>
+ ${a.sample?'<p class="sample noprint">This is a sample audit.</p>':''}</main>`;
+}
+
+function vBranch(c){
+ const h=histOf(c),open=S.audits.filter(a=>!a.finished&&a.branch===c);
+ const last=h[0];
+ const top=last?`<h1>Latest score ${sc(last)??'–'}</h1><p class="meta">${dtxt(delta(last))} · ${h.length} ${h.length===1?'audit':'audits'} on record</p>`:`<h1>Not audited yet</h1><p class="meta">Start the first audit for ${esc(bname(c))}.</p>`;
+ const bars=h.slice(0,12).reverse().map(a=>{const s=sc(a);return `<a class="sc" href="#report-${esc(a.id)}"><span class="v">${s??'–'}</span><span class="cl"><i class="${cls(s)}" style="height:${s??0}%"></i></span><small>${fmtD(a.finished)}</small></a>`}).join('');
+ return `${bandBack('#home',esc(bname(c)),'Branch history')}
+ <main class="wrap">${top}
+ ${open.map(a=>`<a class="paused" href="#audit-${esc(a.id)}" style="margin-top:16px"><span><b>Audit in progress</b><small>Started ${fmtDT(a.started)}</small></span><span class="btn">Resume</span></a>`).join('')}
+ ${h.length?`<h2>Score over time</h2><div class="spark">${bars}</div><h2>All audits</h2><div class="list">${h.map(a=>`<a class="lrow" href="#report-${esc(a.id)}">${tagH(sc(a))}<span class="nm"><b>${fmtDT(a.finished)}</b><small>${esc(a.auditor||'—')} · ${esc(a.type)} visit · ${tally(items(a)).f} failed</small></span><span class="chev">›</span></a>`).join('')}</div>`:''}
+ </main><div class="dock"><div class="in"><a class="btn pri" href="#new-${c}">Audit ${esc(bname(c))}</a></div></div>`;
+}
+
+function vChecklist(){
+ const total=S.template.reduce((t,s)=>t+s.items.length,0);
+ return `${bandBack('#home','Edit checklist','Changes apply to new audits')}
+ <main class="wrap"><h1>Audit checklist</h1><p class="meta">${S.template.length} sections, ${total} checks. Past audits keep the checklist they were done with.</p>
+ ${S.template.map((s,k)=>`<section class="card"><div class="ch"><input type="text" data-in="sname" data-k="${k}" value="${esc(s.name)}" aria-label="Section name"><button class="x" data-act="rmsec" data-k="${k}" aria-label="Remove section ${esc(s.name)}">×</button></div>
+ <ul class="tl">${s.items.map((it,j)=>`<li><span>${esc(it.text)}</span><button class="x" data-act="rmit" data-k="${k}" data-j="${j}" aria-label="Remove ${esc(it.text)}">×</button></li>`).join('')}</ul>
+ <div class="addrow"><input type="text" id="add-${k}" placeholder="Add a check" aria-label="Add a check to ${esc(s.name)}"><button class="btn" data-act="addit" data-k="${k}">Add</button></div></section>`).join('')}
+ <div class="addrow"><input type="text" id="addsec" placeholder="New section name" aria-label="New section name"><button class="btn" data-act="addsec">Add section</button></div>
+ <button class="btn" data-act="resetTpl">Reset to the Sheen default checklist</button></main>`;
+}
+
+function vSettings(){
+ let kb=0;try{kb=Math.round((localStorage.getItem(KEY)||'').length/1024)}catch(e){}
+ const photos=S.audits.reduce((t,a)=>t+items(a).filter(i=>i.photo).length,0);
+ return `${bandBack('#home','Settings and backup','')}
+ <main class="wrap"><h1>Settings</h1>
+ <label class="field"><span>Your name, used as the auditor</span><input type="text" data-in="auditor" value="${esc(S.auditor)}" placeholder="Your name"></label>
+ <h2>Backup</h2><p class="meta">Audits are saved on this phone only: ${S.audits.length} audits and ${photos} photos, about ${kb} KB. Download a backup now and then, or to move to another phone.</p>
+ <div class="acts"><button class="btn" data-act="export">Download backup</button><label class="btn">Restore from backup<input type="file" accept="application/json,.json" data-ch="import" hidden></label></div>
+ <h2>Clean up</h2><div class="acts">${S.hasSample?'<button class="btn" data-act="clearSample">Clear sample audits</button>':''}<button class="btn danger" data-act="wipe">Delete all audits</button></div></main>`;
+}
+
+function render(){
+ let h=null;
+ if(view==='audit'){const a=cur();if(a)h=vAudit(a)}
+ else if(view==='report'){const a=cur();if(a&&a.finished)h=vReport(a)}
+ else if(view==='new'){if(param&&BR.some(b=>b.c===param))draft.branch=param;h=vNew()}
+ else if(view==='branch'){if(BR.some(b=>b.c===param))h=vBranch(param)}
+ else if(view==='checklist')h=vChecklist();
+ else if(view==='settings')h=vSettings();
+ else h=vHome();
+ if(h==null){location.replace('#home');return}
+ if(view!=='audit')lastLive=null;
+ $('#app').innerHTML=h;
+ const on=document.querySelector('.chip.on');
+ if(on){const c=on.parentElement;c.scrollLeft=on.offsetLeft-(c.clientWidth-on.offsetWidth)/2}
+}
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home',k=h.indexOf('-');view=k<0?h:h.slice(0,k);param=k<0?'':h.slice(k+1);render()}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.6)}finally{URL.revokeObjectURL(url)}
+}
+
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+ const act=el.dataset.act,a=cur();
+ if(act==='pick'){draft.branch=el.dataset.b;render()}
+ else if(act==='vtype'){draft.type=el.dataset.v;render()}
+ else if(act==='begin'){if(!draft.branch)return;const n=newAudit(draft.branch,S.auditor.trim(),draft.type);S.audits.push(n);save();draft={branch:null,type:'Surprise'};go('audit-'+n.id)}
+ else if(act==='r'){const f=findItem(a,el.dataset.id);if(!f)return;f.it.r=f.it.r===el.dataset.v?null:el.dataset.v;save();render()}
+ else if(act==='allpass'){a.sections[a.step].items.forEach(i=>{if(!i.r)i.r='p'});save();render();toast('Unchecked items marked Pass')}
+ else if(act==='goto'||act==='next'||act==='prev'){a.step=act==='goto'?+el.dataset.k:a.step+(act==='next'?1:-1);save();render();scrollTo(0,0)}
+ else if(act==='pause'){save();if(a.finished)go('report-'+a.id);else{toast('Audit paused. Resume it from the home screen.');go('home')}}
+ else if(act==='finish'){const t=tally(items(a));if(t.o&&!await ask(`${t.o} ${t.o===1?'check is':'checks are'} not answered`,'Unanswered checks do not count towards the score. You can edit the audit later.','Finish anyway'))return;if(!a.finished)a.finished=Date.now();save();go('report-'+a.id)}
+ else if(act==='addcp'){const inp=$('#newcp'),v=inp.value.trim();if(!v){inp.focus();return}a.sections[a.step].items.push({id:'c'+uid(),text:v,r:null,note:'',photo:null,custom:true});save();render();toast('Checkpoint added to this audit')}
+ else if(act==='rmcp'){const f=findItem(a,el.dataset.id);if(f){f.s.items=f.s.items.filter(i=>i!==f.it);save();render()}}
+ else if(act==='rmphoto'){const f=findItem(a,el.dataset.id);if(f){f.it.photo=null;save();render()}}
+ else if(act==='copy'){const txt=summary(a);try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(err){const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();toast(ok?'Summary copied':'Copying is blocked here. Use Share on WhatsApp.')}}
+ else if(act==='print')window.print();
+ else if(act==='edit'){a.step=0;save();go('audit-'+a.id)}
+ else if(act==='del'){if(await ask('Delete this audit?',`${bname(a.branch)}, ${fmtDT(a.finished)}. This cannot be undone.`,'Delete',true)){S.audits=S.audits.filter(x=>x!==a);save();go('home')}}
+ else if(act==='clearSample'){S.audits=S.audits.filter(x=>!x.sample);S.hasSample=false;save();render();toast('Sample audits cleared')}
+ else if(act==='wipe'){if(await ask('Delete all audits?',`All ${S.audits.length} audits on this phone will be removed. Download a backup first if you need them.`,'Delete all',true)){S.audits=[];S.hasSample=false;save();go('home')}}
+ else if(act==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=`sheen-audits-${today()}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+ else if(act==='addit'){const k=+el.dataset.k,inp=$('#add-'+k),v=inp.value.trim();if(!v){inp.focus();return}S.template[k].items.push({id:'c'+uid(),text:v});save();render();$('#add-'+k).focus()}
+ else if(act==='rmit'){S.template[+el.dataset.k].items.splice(+el.dataset.j,1);save();render()}
+ else if(act==='addsec'){const inp=$('#addsec'),v=inp.value.trim();if(!v){inp.focus();return}S.template.push({id:'s'+uid(),name:v,items:[]});save();render()}
+ else if(act==='rmsec'){const s=S.template[+el.dataset.k];if(await ask(`Remove ${s.name}?`,`Its ${s.items.length} checks leave the checklist for new audits.`,'Remove',true)){S.template.splice(+el.dataset.k,1);save();render()}}
+ else if(act==='resetTpl'){if(await ask('Reset the checklist?','New audits will use the Sheen default checklist again. Your own sections and checks are removed.','Reset',true)){S.template=clone(DEFAULT);save();render()}}
+});
+document.addEventListener('input',e=>{
+ const el=e.target,k=el.dataset.in;if(!k)return;const a=cur();
+ if(k==='auditor')S.auditor=el.value;
+ else if(k==='inote'){const f=a&&findItem(a,el.dataset.id);if(f)f.it.note=el.value}
+ else if(k==='snote'){if(a)a.sections[a.step].note=el.value}
+ else if(k==='sname')S.template[+el.dataset.k].name=el.value;
+ saveSoon();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.addrow input')){e.preventDefault();e.target.parentElement.querySelector('button').click()}});
+document.addEventListener('change',async e=>{
+ const el=e.target,k=el.dataset.ch;if(!k)return;const file=el.files&&el.files[0];el.value='';if(!file)return;
+ if(k==='photo'){const f=findItem(cur(),el.dataset.id);if(!f)return;try{f.it.photo=await shrink(file)}catch(err){toast('Could not read that photo');return}if(!save()){f.it.photo=null;save()}render()}
+ if(k==='import'){let d;try{d=JSON.parse(await file.text());if(!d||!Array.isArray(d.audits)||!Array.isArray(d.template))throw 0}catch(err){toast('That file is not a Sheen audit backup');return}
+  if(await ask('Restore this backup?',`It has ${d.audits.length} audits and replaces everything on this phone now.`,'Restore')){d.auditor=String(d.auditor||'');S=d;save();toast('Backup restored');go('home')}}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.audits)||!Array.isArray(S.template)){S={audits:sample(),template:clone(DEFAULT),auditor:'',hasSample:true};save()}
+S.auditor=String(S.auditor||'');
+route();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
